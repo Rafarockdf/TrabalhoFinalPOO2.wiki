@@ -117,21 +117,30 @@ public class PacienteFactory {
 ## Princípio Aberto/Fechado (Open/Closed Principle - OCP)
 O Princípio Aberto/Fechado estabelece que as classes devem ser abertas para extensão, mas fechadas para modificação. Isso significa que devemos ser capazes de adicionar funcionalidades a uma classe sem modificar o código existente. No nosso software, a classe PacienteFactory pode ser estendida para criar novos tipos de pacientes, sem modificar seu código, apenas adicionando novos tipos dentro da lógica de criação.
 
-`
-public class PacienteFactory {
+
+`public class PacienteFactory {
+
     public static Paciente criarPaciente(String tipo) {
+
         if (tipo.equalsIgnoreCase("Regular")) {
+
             return new PacienteRegular();
+
         } else if (tipo.equalsIgnoreCase("VIP")) {
+
             return new PacienteVIP();
+
         } else if (tipo.equalsIgnoreCase("Infantil")) {
+
             return new PacienteInfantil();
+
         }
+
         // Novo tipo de paciente pode ser adicionado facilmente sem modificar o código existente
         throw new IllegalArgumentException("Tipo de paciente desconhecido: " + tipo);
+
     }
-}
-`
+}`
 
 ## Princípio da Inversão de Dependência (Dependency Inversion Principle - DIP)
 O Princípio da Inversão de Dependência sugere que classes de alto nível não devem depender de classes de baixo nível, e sim de abstrações (interfaces ou classes abstratas). Além disso, as abstrações não devem depender de detalhes, mas sim os detalhes das implementações devem depender das abstrações. No contexto do software, o uso de abstrações como PersistenciaDeDados para definir a estrutura de operações de banco de dados e as classes concretas (como ConsultaPersistente) implementando essas abstrações reflete o princípio da inversão de dependência.
