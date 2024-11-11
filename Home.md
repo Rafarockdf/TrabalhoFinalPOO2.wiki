@@ -164,4 +164,88 @@ public class ConsultaPersistente {
 }
 `
 
-#Banco de Dados
+# Banco de Dados
+## Tabela Paciente
+A tabela Paciente armazena as informações básicas dos pacientes, como CPF (chave primária), nome, data de nascimento, endereço e contato.
+
+`
+CREATE TABLE Paciente (
+    cpf VARCHAR(11) PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    data_nascimento DATE NOT NULL,
+    endereco VARCHAR(255),
+    contato VARCHAR(100)
+);
+`
+
+## Tabela PacienteInfantil
+Esta tabela é uma especialização da tabela Paciente, com informações adicionais específicas para pacientes infantis, como nome e contato do responsável, informações pediátricas, escola e autorização para tratamentos. Ela é relacionada à tabela Paciente pela chave estrangeira paciente_cpf.
+
+`
+CREATE TABLE PacienteInfantil (
+    paciente_cpf VARCHAR(11) PRIMARY KEY,
+    nome_responsavel VARCHAR(255) NOT NULL,
+    contato_responsavel VARCHAR(100),
+    informacoes_pediatricas TEXT,
+    escola VARCHAR(255),
+    autorizacao_tratamentos BOOLEAN,
+    medico_pediatra_preferencial VARCHAR(255),
+    data_cadastro_infantil DATE DEFAULT CURRENT_DATE,
+    FOREIGN KEY (paciente_cpf) REFERENCES Paciente(cpf) ON DELETE CASCADE
+);
+`
+## Tabela PacienteRegular
+Esta tabela armazena informações específicas para pacientes regulares, como histórico de consultas, preferências médicas, plano de saúde e periodicidade das consultas. Ela também está relacionada à tabela Paciente.
+`
+CREATE TABLE PacienteRegular (
+    paciente_cpf VARCHAR(11) PRIMARY KEY,
+    historico_consultas TEXT,
+    medico_preferencia VARCHAR(255),
+    plano_de_saude VARCHAR(255),
+    periodicidade_consultas VARCHAR(50),
+    observacoes TEXT,
+    FOREIGN KEY (paciente_cpf) REFERENCES Paciente(cpf) ON DELETE CASCADE
+);
+´
+## Tabela PacienteVIP
+A tabela PacienteVIP contém informações adicionais para pacientes VIP, como nível de prioridade, serviços adicionais e acesso a especialistas. Ela também está relacionada à tabela Paciente.
+
+`
+CREATE TABLE PacienteVIP (
+    paciente_cpf VARCHAR(11) PRIMARY KEY,
+    nivel_prioridade INT,
+    servicos_adicionais TEXT,
+    acesso_especialistas TEXT,
+    data_cadastro_vip DATE DEFAULT CURRENT_DATE,
+    FOREIGN KEY (paciente_cpf) REFERENCES Paciente(cpf) ON DELETE CASCADE
+);
+`
+## Tabela Medico
+A tabela Medico armazena informações dos médicos, como CRM (chave primária), nome, especialidade, telefone, endereço, e-mail e data de nascimento.
+`
+CREATE TABLE Medico (
+    crm VARCHAR(10) PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    especialidade VARCHAR(50) NOT NULL,
+    telefone VARCHAR(15),
+    endereco VARCHAR(255),
+    email VARCHAR(100),
+    data_nascimento DATE
+);
+`
+## Tabela consulta
+A tabela consulta armazena as informações das consultas médicas, como ID, CPF do paciente, CRM do médico, data da consulta, motivo e observações. Ela tem chaves estrangeiras para as tabelas Paciente e Medico.
+`
+CREATE TABLE consulta (
+    id SERIAL PRIMARY KEY,
+    paciente_cpf VARCHAR(11) NOT NULL,
+    medico_crm VARCHAR(10) NOT NULL,
+    data_consulta DATE NOT NULL,
+    motivo TEXT,
+    observacoes TEXT,
+    FOREIGN KEY (paciente_cpf) REFERENCES paciente(cpf),
+    FOREIGN KEY (medico_crm) REFERENCES medico(crm)
+);
+`
+
+
