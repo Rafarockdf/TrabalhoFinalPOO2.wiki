@@ -168,8 +168,9 @@ public class ConsultaPersistente {
 ## Tabela Paciente
 A tabela Paciente armazena as informações básicas dos pacientes, como CPF (chave primária), nome, data de nascimento, endereço e contato.
 
-`
-CREATE TABLE Paciente (
+
+
+`CREATE TABLE Paciente (
 
     cpf VARCHAR(11) PRIMARY KEY,
 
@@ -180,14 +181,13 @@ CREATE TABLE Paciente (
     endereco VARCHAR(255),
 
     contato VARCHAR(100)
-);
-`
+);`
 
 ## Tabela PacienteInfantil
 Esta tabela é uma especialização da tabela Paciente, com informações adicionais específicas para pacientes infantis, como nome e contato do responsável, informações pediátricas, escola e autorização para tratamentos. Ela é relacionada à tabela Paciente pela chave estrangeira paciente_cpf.
 
-`
-CREATE TABLE PacienteInfantil (
+
+`CREATE TABLE PacienteInfantil (
 
     paciente_cpf VARCHAR(11) PRIMARY KEY,
 
@@ -207,12 +207,12 @@ CREATE TABLE PacienteInfantil (
 
     FOREIGN KEY (paciente_cpf) REFERENCES Paciente(cpf) ON DELETE CASCADE
 
-);
-`
+);`
 ## Tabela PacienteRegular
 Esta tabela armazena informações específicas para pacientes regulares, como histórico de consultas, preferências médicas, plano de saúde e periodicidade das consultas. Ela também está relacionada à tabela Paciente.
-`
-CREATE TABLE PacienteRegular (
+
+
+`CREATE TABLE PacienteRegular (
 
     paciente_cpf VARCHAR(11) PRIMARY KEY,
 
@@ -228,13 +228,12 @@ CREATE TABLE PacienteRegular (
 
     FOREIGN KEY (paciente_cpf) REFERENCES Paciente(cpf) ON DELETE CASCADE
 
-);
-´
+);´
 ## Tabela PacienteVIP
 A tabela PacienteVIP contém informações adicionais para pacientes VIP, como nível de prioridade, serviços adicionais e acesso a especialistas. Ela também está relacionada à tabela Paciente.
 
-`
-CREATE TABLE PacienteVIP (
+
+`CREATE TABLE PacienteVIP (
 
     paciente_cpf VARCHAR(11) PRIMARY KEY,
 
@@ -248,12 +247,12 @@ CREATE TABLE PacienteVIP (
 
     FOREIGN KEY (paciente_cpf) REFERENCES Paciente(cpf) ON DELETE CASCADE
 
-);
-`
+);`
 ## Tabela Medico
 A tabela Medico armazena informações dos médicos, como CRM (chave primária), nome, especialidade, telefone, endereço, e-mail e data de nascimento.
-`
-CREATE TABLE Medico (
+
+
+`CREATE TABLE Medico (
 
     crm VARCHAR(10) PRIMARY KEY,
 
@@ -269,12 +268,12 @@ CREATE TABLE Medico (
 
     data_nascimento DATE
 
-);
-`
+);`
 ## Tabela consulta
 A tabela consulta armazena as informações das consultas médicas, como ID, CPF do paciente, CRM do médico, data da consulta, motivo e observações. Ela tem chaves estrangeiras para as tabelas Paciente e Medico.
-`
-CREATE TABLE consulta (
+
+
+`CREATE TABLE consulta (
 
     id SERIAL PRIMARY KEY,
 
@@ -292,8 +291,7 @@ CREATE TABLE consulta (
 
     FOREIGN KEY (medico_crm) REFERENCES medico(crm)
 
-);
-`
+);`
 
 # Conclusão
 ## **Conclusão**
