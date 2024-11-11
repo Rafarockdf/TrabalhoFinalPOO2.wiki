@@ -8,31 +8,29 @@ A motivação para o desenvolvimento desse software veio da necessidade de criar
 # Padrões de projeto
 ## Factory Method (PacienteFactory)
 O padrão Factory Method foi utilizado para a criação de instâncias de diferentes tipos de pacientes, como PacienteRegular, PacienteVIP e PacienteInfantil. Esse padrão permite que o código que utiliza essas classes não precise se preocupar com a criação específica de objetos, delegando essa responsabilidade a uma classe responsável pela instância. Isso promove um código mais flexível e fácil de manutenção.
-
 `
-public class PacienteFactory {
+package com.mycompany.trabalhofinalpoo2;
 
+
+public class PacienteFactory {
     public static Paciente criarPaciente(String tipo) {
 
+        // Utilizando equals para comparar strings
         if (tipo.equalsIgnoreCase("Regular")) {
-
             return new PacienteRegular();
-
         } else if (tipo.equalsIgnoreCase("VIP")) {
-
             return new PacienteVIP();
-
         } else if (tipo.equalsIgnoreCase("Infantil")) {
-
             return new PacienteInfantil();
-
         }
 
+        // Caso o tipo seja inválido, lançar uma exceção
         throw new IllegalArgumentException("Tipo de paciente desconhecido: " + tipo);
-
     }
 }
+
 `
+
 ## Template Method (PersistenciaDeDados)
 O padrão Template Method foi implementado na classe PersistenciaDeDados, que define os métodos gerais para abrir conexão, inserir e consultar dados, e fechar a conexão. A implementação específica de cada operação de banco de dados é delegada às subclasses. Esse padrão permite que as operações de persistência sejam estruturadas de forma consistente, mas com flexibilidade para diferentes tipos de persistência.
 `public abstract class PersistenciaDeDados {
