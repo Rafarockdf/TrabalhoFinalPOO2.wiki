@@ -86,3 +86,28 @@ O padrão Singleton foi utilizado na classe ConsultaPersistente para garantir qu
         // Código para fechar a conexão
     }
 }`
+
+#Princípios de Projeto
+## Princípio da Responsabilidade Única (Single Responsibility Principle - SRP)
+O Princípio da Responsabilidade Única preconiza que uma classe ou módulo deve ter apenas uma razão para mudar, ou seja, cada classe deve ser responsável por uma única tarefa ou funcionalidade. No nosso software, isso pode ser observado em como cada classe está focada em uma única responsabilidade:
+
+A classe PacienteFactory é responsável apenas por criar instâncias de diferentes tipos de pacientes.
+A classe PersistenciaDeDados lida com operações gerais de persistência, como abrir conexão e inserir dados, mas não realiza nenhuma outra tarefa.
+A classe ConsultaPersistente é responsável exclusivamente pela persistência das consultas no banco de dados.
+`public class PacienteFactory {
+    public static Paciente criarPaciente(String tipo) {
+
+        // Utilizando equals para comparar strings
+        if (tipo.equalsIgnoreCase("Regular")) {
+            return new PacienteRegular();
+        } else if (tipo.equalsIgnoreCase("VIP")) {
+            return new PacienteVIP();
+        } else if (tipo.equalsIgnoreCase("Infantil")) {
+            return new PacienteInfantil();
+        }
+
+        // Caso o tipo seja inválido, lançar uma exceção
+        throw new IllegalArgumentException("Tipo de paciente desconhecido: " + tipo);
+    }
+}
+`
