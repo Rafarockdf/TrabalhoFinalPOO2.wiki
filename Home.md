@@ -9,8 +9,6 @@ A motivação para o desenvolvimento desse software veio da necessidade de criar
 ## Factory Method (PacienteFactory)
 O padrão Factory Method foi utilizado para a criação de instâncias de diferentes tipos de pacientes, como PacienteRegular, PacienteVIP e PacienteInfantil. Esse padrão permite que o código que utiliza essas classes não precise se preocupar com a criação específica de objetos, delegando essa responsabilidade a uma classe responsável pela instância. Isso promove um código mais flexível e fácil de manutenção.
 
-
-
 `public class PacienteFactory {
     public static Paciente criarPaciente(String tipo) {
 
@@ -62,6 +60,7 @@ O padrão Template Method foi implementado na classe PersistenciaDeDados, que de
 }`
 ## Singleton (ConsultaPersistente)
 O padrão Singleton foi utilizado na classe ConsultaPersistente para garantir que exista apenas uma instância dessa classe no sistema. O objetivo é evitar múltiplas instâncias de uma classe responsável por operações de persistência de consultas, garantindo o controle centralizado da conexão e a consistência dos dados. Esse padrão é útil quando queremos garantir que um único objeto seja responsável por uma operação específica durante toda a execução do sistema.
+
 `public class ConsultaPersistente {
     private static ConsultaPersistente instancia;
 
@@ -94,7 +93,10 @@ O Princípio da Responsabilidade Única preconiza que uma classe ou módulo deve
 A classe PacienteFactory é responsável apenas por criar instâncias de diferentes tipos de pacientes.
 A classe PersistenciaDeDados lida com operações gerais de persistência, como abrir conexão e inserir dados, mas não realiza nenhuma outra tarefa.
 A classe ConsultaPersistente é responsável exclusivamente pela persistência das consultas no banco de dados.
-`public class PacienteFactory {
+
+
+`
+public class PacienteFactory {
     public static Paciente criarPaciente(String tipo) {
 
         // Utilizando equals para comparar strings
@@ -108,6 +110,56 @@ A classe ConsultaPersistente é responsável exclusivamente pela persistência d
 
         // Caso o tipo seja inválido, lançar uma exceção
         throw new IllegalArgumentException("Tipo de paciente desconhecido: " + tipo);
+    }
+}
+`
+
+## Princípio Aberto/Fechado (Open/Closed Principle - OCP)
+O Princípio Aberto/Fechado estabelece que as classes devem ser abertas para extensão, mas fechadas para modificação. Isso significa que devemos ser capazes de adicionar funcionalidades a uma classe sem modificar o código existente. No nosso software, a classe PacienteFactory pode ser estendida para criar novos tipos de pacientes, sem modificar seu código, apenas adicionando novos tipos dentro da lógica de criação.
+
+`
+public class PacienteFactory {
+    public static Paciente criarPaciente(String tipo) {
+        if (tipo.equalsIgnoreCase("Regular")) {
+            return new PacienteRegular();
+        } else if (tipo.equalsIgnoreCase("VIP")) {
+            return new PacienteVIP();
+        } else if (tipo.equalsIgnoreCase("Infantil")) {
+            return new PacienteInfantil();
+        }
+        // Novo tipo de paciente pode ser adicionado facilmente sem modificar o código existente
+        throw new IllegalArgumentException("Tipo de paciente desconhecido: " + tipo);
+    }
+}
+`
+
+## Princípio da Inversão de Dependência (Dependency Inversion Principle - DIP)
+O Princípio da Inversão de Dependência sugere que classes de alto nível não devem depender de classes de baixo nível, e sim de abstrações (interfaces ou classes abstratas). Além disso, as abstrações não devem depender de detalhes, mas sim os detalhes das implementações devem depender das abstrações. No contexto do software, o uso de abstrações como PersistenciaDeDados para definir a estrutura de operações de banco de dados e as classes concretas (como ConsultaPersistente) implementando essas abstrações reflete o princípio da inversão de dependência.
+
+`
+public class ConsultaPersistente {
+    private static ConsultaPersistente instancia;
+
+    // Construtor privado para evitar criação de instâncias fora da classe
+    private ConsultaPersistente() {}
+
+    public static synchronized ConsultaPersistente getInstancia() {
+        if (instancia == null) {
+            instancia = new ConsultaPersistente();
+        }
+        return instancia;
+    }
+
+    private Connection abrirConexao() {
+        // Implementação da abertura de conexão
+    }
+
+    public void registrarConsulta(Consulta consulta) {
+        // Encapsulando os detalhes da inserção de consulta
+    }
+
+    private void fecharConexao(Connection conexao) {
+        // Fechar conexão encapsulado dentro da classe
     }
 }
 `
