@@ -26,9 +26,7 @@ O padrão Factory Method foi utilizado para a criação de instâncias de difere
         // Caso o tipo seja inválido, lançar uma exceção
         throw new IllegalArgumentException("Tipo de paciente desconhecido: " + tipo);
     }
-}
-
-`
+}`
 
 ## Template Method (PersistenciaDeDados)
 O padrão Template Method foi implementado na classe PersistenciaDeDados, que define os métodos gerais para abrir conexão, inserir e consultar dados, e fechar a conexão. A implementação específica de cada operação de banco de dados é delegada às subclasses. Esse padrão permite que as operações de persistência sejam estruturadas de forma consistente, mas com flexibilidade para diferentes tipos de persistência.
