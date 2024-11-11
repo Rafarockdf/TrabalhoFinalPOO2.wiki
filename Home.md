@@ -170,10 +170,15 @@ A tabela Paciente armazena as informações básicas dos pacientes, como CPF (ch
 
 `
 CREATE TABLE Paciente (
+
     cpf VARCHAR(11) PRIMARY KEY,
+
     nome VARCHAR(255) NOT NULL,
+
     data_nascimento DATE NOT NULL,
+
     endereco VARCHAR(255),
+
     contato VARCHAR(100)
 );
 `
@@ -183,28 +188,46 @@ Esta tabela é uma especialização da tabela Paciente, com informações adicio
 
 `
 CREATE TABLE PacienteInfantil (
+
     paciente_cpf VARCHAR(11) PRIMARY KEY,
+
     nome_responsavel VARCHAR(255) NOT NULL,
+
     contato_responsavel VARCHAR(100),
+
     informacoes_pediatricas TEXT,
+
     escola VARCHAR(255),
+
     autorizacao_tratamentos BOOLEAN,
+
     medico_pediatra_preferencial VARCHAR(255),
+
     data_cadastro_infantil DATE DEFAULT CURRENT_DATE,
+
     FOREIGN KEY (paciente_cpf) REFERENCES Paciente(cpf) ON DELETE CASCADE
+
 );
 `
 ## Tabela PacienteRegular
 Esta tabela armazena informações específicas para pacientes regulares, como histórico de consultas, preferências médicas, plano de saúde e periodicidade das consultas. Ela também está relacionada à tabela Paciente.
 `
 CREATE TABLE PacienteRegular (
+
     paciente_cpf VARCHAR(11) PRIMARY KEY,
+
     historico_consultas TEXT,
+
     medico_preferencia VARCHAR(255),
+
     plano_de_saude VARCHAR(255),
+
     periodicidade_consultas VARCHAR(50),
+
     observacoes TEXT,
+
     FOREIGN KEY (paciente_cpf) REFERENCES Paciente(cpf) ON DELETE CASCADE
+
 );
 ´
 ## Tabela PacienteVIP
@@ -212,40 +235,104 @@ A tabela PacienteVIP contém informações adicionais para pacientes VIP, como n
 
 `
 CREATE TABLE PacienteVIP (
+
     paciente_cpf VARCHAR(11) PRIMARY KEY,
+
     nivel_prioridade INT,
+
     servicos_adicionais TEXT,
+
     acesso_especialistas TEXT,
+
     data_cadastro_vip DATE DEFAULT CURRENT_DATE,
+
     FOREIGN KEY (paciente_cpf) REFERENCES Paciente(cpf) ON DELETE CASCADE
+
 );
 `
 ## Tabela Medico
 A tabela Medico armazena informações dos médicos, como CRM (chave primária), nome, especialidade, telefone, endereço, e-mail e data de nascimento.
 `
 CREATE TABLE Medico (
+
     crm VARCHAR(10) PRIMARY KEY,
+
     nome VARCHAR(100) NOT NULL,
+
     especialidade VARCHAR(50) NOT NULL,
+
     telefone VARCHAR(15),
+
     endereco VARCHAR(255),
+
     email VARCHAR(100),
+
     data_nascimento DATE
+
 );
 `
 ## Tabela consulta
 A tabela consulta armazena as informações das consultas médicas, como ID, CPF do paciente, CRM do médico, data da consulta, motivo e observações. Ela tem chaves estrangeiras para as tabelas Paciente e Medico.
 `
 CREATE TABLE consulta (
+
     id SERIAL PRIMARY KEY,
+
     paciente_cpf VARCHAR(11) NOT NULL,
+
     medico_crm VARCHAR(10) NOT NULL,
+
     data_consulta DATE NOT NULL,
+
     motivo TEXT,
+
     observacoes TEXT,
+
     FOREIGN KEY (paciente_cpf) REFERENCES paciente(cpf),
+
     FOREIGN KEY (medico_crm) REFERENCES medico(crm)
+
 );
 `
 
+# Conclusão
+## **Conclusão**
 
+### Lições Aprendidas com o Trabalho em Termos de Práticas de Bons Projetos de Software
+
+Durante o desenvolvimento deste sistema de gerenciamento de consultas médicas, várias práticas de boas práticas de design e implementação de software foram aplicadas, o que contribuiu para o aprendizado e aprimoramento de habilidades. Entre as principais lições, destacam-se:
+
+1. **Importância de Modelar o Domínio de Forma Clara**  
+   A criação de tabelas bem definidas e relacionadas no banco de dados (como `Paciente`, `Medico`, `Consulta` e as tabelas especializadas para tipos de pacientes) reforçou a importância de mapear o domínio de forma clara. Ao entender as necessidades do sistema e refletir isso em um modelo de dados, foi possível criar uma estrutura de banco de dados eficiente e fácil de manter.
+
+2. **Uso de Padrões de Projeto**  
+   A utilização de padrões de projeto, como **Factory** para a criação de pacientes de diferentes tipos, **Template Method** para abstração das operações de persistência de dados e **Singleton** para garantir uma instância única de conexão com o banco de dados, proporcionou um design mais organizado e facilitou a manutenção do código. Além disso, esses padrões facilitaram a extensão do sistema no futuro, permitindo a inclusão de novos tipos de pacientes ou outras funcionalidades sem modificar o código existente.
+
+3. **Princípios de Design**  
+   A aplicação de princípios como o **Princípio da Responsabilidade Única (SRP)** e **Princípio da Inversão de Dependência (DIP)** foi essencial para garantir que o sistema fosse modular e fácil de estender. Essas práticas ajudam a manter o código limpo, organizado e flexível, facilitando a modificação e a adição de novas funcionalidades no futuro sem causar impactos no restante do sistema.
+
+4. **Encapsulamento e Abstração**  
+   A prática de encapsulamento e abstração foi fundamental para manter o sistema flexível e seguro, permitindo que as operações relacionadas à persistência de dados e gestão de pacientes fossem realizadas de maneira isolada. A abstração dos detalhes de implementação e a exposição de interfaces claras para interação com o sistema aumentaram a robustez e segurança da aplicação.
+
+### Dificuldades Encontradas
+
+1. **Gerenciamento de Relacionamentos Complexos no Banco de Dados**  
+   Durante a modelagem do banco de dados, surgiram dificuldades ao gerenciar os relacionamentos entre as tabelas, especialmente ao lidar com tabelas especializadas (como `PacienteInfantil`, `PacienteRegular` e `PacienteVIP`) que necessitavam de chaves estrangeiras apontando para a tabela `Paciente`. Embora o uso de chaves estrangeiras tenha sido eficaz para garantir a integridade referencial, houve desafios em manter o relacionamento adequado entre os tipos de pacientes e a tabela principal de pacientes sem causar problemas de integridade.
+
+2. **Abstração das Operações de Persistência**  
+   Embora a implementação dos padrões de projeto como **Template Method** e **Singleton** tenha melhorado a organização do código, houve dificuldades em abstrair completamente as operações de persistência de forma que fossem reutilizáveis em diferentes partes do sistema. Às vezes, as operações precisavam ser adaptadas para diferentes contextos, o que exigiu uma atenção extra para garantir que as abstrações fossem flexíveis o suficiente para acomodar mudanças.
+
+3. **Desafios com a Validação de Dados**  
+   A validação de dados inseridos pelo usuário, como CPF, CRM e datas, se mostrou um desafio. A validação correta desses dados é crucial para garantir a integridade do sistema, e a abordagem inicial para validação de CPF e CRM não foi totalmente eficaz, o que exigiu ajustes para garantir que os dados estivessem formatados corretamente antes de serem inseridos nas tabelas.
+
+4. **Testes e Depuração**  
+   Realizar testes de integração e garantir que todas as partes do sistema se comunicassem corretamente foi uma tarefa complexa, especialmente com as múltiplas interações entre o banco de dados e as classes de negócios. A depuração de problemas relacionados a SQL e conexões de banco de dados também foi uma dificuldade, já que o sistema interage com o banco de dados de maneira frequente e qualquer falha nesse processo impactaria diretamente no funcionamento do sistema.
+
+### Considerações Finais
+
+Este projeto proporcionou um aprendizado significativo sobre boas práticas de desenvolvimento de software, desde o planejamento da estrutura do banco de dados até a aplicação de padrões de projeto e princípios de design. As dificuldades encontradas foram importantes para reforçar a necessidade de um planejamento adequado e de um processo contínuo de validação e testes. No futuro, com a expansão do sistema, as lições aprendidas neste projeto servirão como base para a implementação de novas funcionalidades, mantendo o código modular, flexível e de fácil manutenção.
+
+# Autores
+## Carlos Eduardo Limirio Posso
+## Otávio Mazzutti da Paixão
+## Rafael Luiz Gonçalves dos Santos
