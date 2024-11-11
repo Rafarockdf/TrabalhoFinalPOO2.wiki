@@ -1,0 +1,83 @@
+
+# Introdução
+
+O sistema de gerenciamento de consultas médicas foi desenvolvido para centralizar e facilitar o controle completo das consultas em um único painel de gerenciamento. Um único usuário, responsável pela administração, pode gerenciar todas as etapas do processo, desde o agendamento de consultas até a visualização do histórico de atendimentos. O sistema oferece funcionalidades para agendar, cancelar e modificar consultas, além de organizar as informações de pacientes e médicos, garantindo um fluxo de trabalho otimizado e sem erros.
+
+A motivação para o desenvolvimento desse software veio da necessidade de criar uma solução simplificada e eficiente, onde um único usuário poderia gerenciar todos os aspectos relacionados às consultas médicas sem sobrecarga ou complexidade excessiva. Ao invés de depender de múltiplos sistemas ou processos manuais, buscamos oferecer uma ferramenta que permita maior controle, segurança e praticidade, tudo em um ambiente digital único e integrado.
+
+# Padrões de projeto
+## Factory Method (PacienteFactory)
+O padrão Factory Method foi utilizado para a criação de instâncias de diferentes tipos de pacientes, como PacienteRegular, PacienteVIP e PacienteInfantil. Esse padrão permite que o código que utiliza essas classes não precise se preocupar com a criação específica de objetos, delegando essa responsabilidade a uma classe responsável pela instância. Isso promove um código mais flexível e fácil de manutenção.
+`public class PacienteFactory {
+    public static Paciente criarPaciente(String tipo) {
+        if (tipo.equalsIgnoreCase("Regular")) {
+            return new PacienteRegular();
+        } else if (tipo.equalsIgnoreCase("VIP")) {
+            return new PacienteVIP();
+        } else if (tipo.equalsIgnoreCase("Infantil")) {
+            return new PacienteInfantil();
+        }
+        throw new IllegalArgumentException("Tipo de paciente desconhecido: " + tipo);
+    }
+}
+`
+## Template Method (PersistenciaDeDados)
+O padrão Template Method foi implementado na classe PersistenciaDeDados, que define os métodos gerais para abrir conexão, inserir e consultar dados, e fechar a conexão. A implementação específica de cada operação de banco de dados é delegada às subclasses. Esse padrão permite que as operações de persistência sejam estruturadas de forma consistente, mas com flexibilidade para diferentes tipos de persistência.
+`public abstract class PersistenciaDeDados {
+    protected abstract Connection abrirConexao() throws SQLException;
+    protected abstract void efetuarInsert(Paciente paciente) throws SQLException;
+    protected abstract void consultarPacientes() throws SQLException;
+    protected abstract void fecharConexao(Connection conexao) throws SQLException;
+    
+    public void executarOperacao(Paciente paciente) {
+        try {
+            Connection conexao = abrirConexao();
+            if (conexao != null) {
+                efetuarInsert(paciente);
+                fecharConexao(conexao);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    public void executarConsulta() {
+        try {
+            Connection conexao = abrirConexao();
+            if (conexao != null) {
+                consultarPacientes();
+                fecharConexao(conexao);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}
+`
+## Singleton (ConsultaPersistente)
+O padrão Singleton foi utilizado na classe ConsultaPersistente para garantir que exista apenas uma instância dessa classe no sistema. O objetivo é evitar múltiplas instâncias de uma classe responsável por operações de persistência de consultas, garantindo o controle centralizado da conexão e a consistência dos dados. Esse padrão é útil quando queremos garantir que um único objeto seja responsável por uma operação específica durante toda a execução do sistema.
+`public class ConsultaPersistente {
+    private static ConsultaPersistente instancia;
+
+    private ConsultaPersistente() {}
+
+    public static synchronized ConsultaPersistente getInstancia() {
+        if (instancia == null) {
+            instancia = new ConsultaPersistente();
+        }
+        return instancia;
+    }
+
+    private Connection abrirConexao() {
+        // Código para abrir a conexão com o banco
+    }
+
+    public void registrarConsulta(Consulta consulta) {
+        // Código para registrar uma consulta
+    }
+
+    private void fecharConexao(Connection conexao) {
+        // Código para fechar a conexão
+    }
+}
+`
