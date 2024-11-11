@@ -30,8 +30,7 @@ O padrão Factory Method foi utilizado para a criação de instâncias de difere
         throw new IllegalArgumentException("Tipo de paciente desconhecido: " + tipo);
 
     }
-}
-`
+}`
 ## Template Method (PersistenciaDeDados)
 O padrão Template Method foi implementado na classe PersistenciaDeDados, que define os métodos gerais para abrir conexão, inserir e consultar dados, e fechar a conexão. A implementação específica de cada operação de banco de dados é delegada às subclasses. Esse padrão permite que as operações de persistência sejam estruturadas de forma consistente, mas com flexibilidade para diferentes tipos de persistência.
 `public abstract class PersistenciaDeDados {
@@ -63,8 +62,7 @@ O padrão Template Method foi implementado na classe PersistenciaDeDados, que de
             e.printStackTrace();
         }
     }
-}
-`
+}`
 ## Singleton (ConsultaPersistente)
 O padrão Singleton foi utilizado na classe ConsultaPersistente para garantir que exista apenas uma instância dessa classe no sistema. O objetivo é evitar múltiplas instâncias de uma classe responsável por operações de persistência de consultas, garantindo o controle centralizado da conexão e a consistência dos dados. Esse padrão é útil quando queremos garantir que um único objeto seja responsável por uma operação específica durante toda a execução do sistema.
 `public class ConsultaPersistente {
@@ -90,5 +88,4 @@ O padrão Singleton foi utilizado na classe ConsultaPersistente para garantir qu
     private void fecharConexao(Connection conexao) {
         // Código para fechar a conexão
     }
-}
-`
+}`
